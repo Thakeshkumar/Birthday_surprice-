@@ -3,168 +3,136 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Little Surprise ❤️</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(145deg,#fff0f6,#ffc9df,#ffeaf3);
+ display:flex;justify-content:center;align-items:center;
+ overflow:hidden;color:#803454;
 }
-
-body {
-  min-height: 100vh;
-  font-family: 'Trebuchet MS', sans-serif;
-  background: linear-gradient(145deg, #fff0f6, #ffc9df, #ffeaf3);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  color: #7b3154;
-}
-
-.screen {
-  width: 100%;
-  max-width: 430px;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
-  text-align: center;
-  position: relative;
-}
-
-.card {
-  width: 100%;
-  padding: 35px 22px;
-  border-radius: 30px;
-  background: rgba(255,255,255,0.72);
-  box-shadow: 0 15px 45px rgba(194,75,125,0.18);
-  border: 1px solid white;
-  animation: appear 1s ease;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(35px) scale(.94); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.cartoon {
-  font-size: 100px;
-  display: inline-block;
-  animation: bounce 2s infinite ease-in-out;
-  filter: drop-shadow(0 8px 8px #e9a4c4);
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0) rotate(-4deg); }
-  50% { transform: translateY(-15px) rotate(4deg); }
-}
-
-h1 {
-  font-size: 30px;
-  margin: 18px 0 12px;
-  color: #d64c89;
-}
-
-p {
-  font-size: 16px;
-  line-height: 1.7;
-  margin-bottom: 22px;
-}
-
-button {
-  border: none;
-  padding: 15px 32px;
-  border-radius: 50px;
-  background: linear-gradient(100deg, #f56da7, #d94d91);
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  box-shadow: 0 8px 20px #e9a1c4;
-  cursor: pointer;
-  animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  50% { transform: scale(1.06); }
-}
-
-.heart {
-  position: absolute;
-  bottom: -30px;
-  font-size: 22px;
-  animation: float 7s linear infinite;
-  opacity: .7;
-  pointer-events: none;
-}
-
-@keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-#message {
-  display: none;
-  font-size: 18px;
-  color: #d64c89;
-  margin-top: 20px;
-  font-weight: bold;
-}
+.screen{width:100%;max-width:430px;min-height:100vh;
+ display:flex;justify-content:center;align-items:center;padding:22px}
+.card{width:100%;padding:32px 22px;border-radius:30px;
+ background:#ffffffd9;text-align:center;
+ box-shadow:0 15px 45px #c24b7d30;animation:appear .7s ease}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.cartoon{font-size:90px;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-13px) rotate(4deg)}}
+h1{color:#d64c89;font-size:28px;margin:16px 0}
+p{font-size:16px;line-height:1.7;margin:15px 0}
+button{border:0;border-radius:40px;padding:14px 22px;
+ background:linear-gradient(100deg,#f56da7,#d94d91);
+ color:white;font-size:16px;font-weight:bold;margin:7px;
+ box-shadow:0 7px 15px #e9a1c4;cursor:pointer}
+button:active{transform:scale(.95)}
+.option{display:block;width:100%;margin:12px 0}
+.small{font-size:13px;color:#a65b7c}
+.heart{position:absolute;bottom:-30px;animation:float 7s linear infinite;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 </style>
 </head>
-
 <body>
-
 <div class="screen">
-  <div class="card">
-
-    <div class="cartoon">🤵🏼🪄</div>
-
-    <h1>Hey You! 😜🤍</h1>
-
-    <p>
-      Oiii... wait wait! 😂<br>
-      Someone has prepared a little surprise for you.<br>
-      But first... I have something to ask! 👀
-    </p>
-
-    <button onclick="startSurprise()">
-      Let's Go! 💗
-    </button>
-
-    <div id="message">
-      Hehe! Get ready... 😈🎁
-    </div>
-
-  </div>
+ <div class="card" id="game">
+  <div class="cartoon">🤵🏼🪄</div>
+  <h1>Hey You! 😜🤍</h1>
+  <p>Oiii... wait wait! 😂<br>Someone has prepared a little surprise for you! 👀</p>
+  <button onclick="startGame()">Let's Go! 💗</button>
+ </div>
 </div>
 
 <script>
-function startSurprise() {
-  document.querySelector("button").style.display = "none";
-  document.getElementById("message").style.display = "block";
+const questions = [
+ {
+  emoji:"🤔",
+  question:"First question! 😜",
+  text:"Naan oru alien ah irundha enna pannuva? 👽",
+  options:["Friend ah vechupen 😂","Odiduven 🏃‍♀️","Selfie edupen 📸"],
+  reactions:["Correct answer! Best friend material 😂❤️","Aiyooo! Enna kodumai idhu! 😭","Selfie first, friendship next! 📸😂"]
+ },
+ {
+  emoji:"😎",
+  question:"Second question!",
+  text:"Unakku magic power kedacha enna choose pannuva? ✨",
+  options:["Time travel ⏰","Invisible power 👻","Unlimited food 🍕"],
+  reactions:["Time machine ready! 🚀","Naan unna paathute iruppen! 😂","Food lover detected! 🍕🤣"]
+ },
+ {
+  emoji:"🥺",
+  question:"Final question! ❤️",
+  text:"Indha surprise yaarukku nu guess pannu! 👀",
+  options:["Enakkuthaan! 😌","En friend ku 😂","Theriyalaaa 🥲"],
+  reactions:["Correct! Nee dhaan special! ❤️","Athu nee dhaan! Surprise! 😂","Cha! Konjam think pannu! 😜"]
+ }
+];
+
+let current = 0;
+
+function startGame(){
+ current = 0;
+ showQuestion();
 }
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = ["❤️","💕","💗","✨","💖"][
-    Math.floor(Math.random() * 5)
-  ];
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 10000);
+function showQuestion(){
+ const q = questions[current];
+ document.getElementById("game").innerHTML = `
+  <div class="cartoon">${q.emoji}</div>
+  <p class="small">QUESTION ${current+1} OF 3 💗</p>
+  <h1>${q.question}</h1>
+  <p>${q.text}</p>
+  ${q.options.map((option,i)=>
+   `<button class="option" onclick="answer(${i})">${option}</button>`
+  ).join("")}
+ `;
 }
 
-setInterval(createHeart, 500);
+function answer(index){
+ const q = questions[current];
+ document.getElementById("game").innerHTML = `
+  <div class="cartoon">😂</div>
+  <h1>Hahaha! 😭</h1>
+  <p>${q.reactions[index]}</p>
+  <button onclick="nextQuestion()">Next ➜ 💗</button>
+ `;
+}
+
+function nextQuestion(){
+ current++;
+ if(current < questions.length){
+  showQuestion();
+ }else{
+  document.getElementById("game").innerHTML = `
+   <div class="cartoon">🎉🎂</div>
+   <h1>You passed! ❤️</h1>
+   <p>Okay okay... no more questions! 😂<br>It's time for your special surprise!</p>
+   <button onclick="birthdayWish()">Open Surprise 🎁</button>
+  `;
+ }
+}
+
+function birthdayWish(){
+ document.getElementById("game").innerHTML = `
+  <div class="cartoon">🎂🤍🧿✨</div>
+  <h1>Happy Birthday! papaa </h1>
+  <p>Today is all about you! 🥳<br>May your day be filled with happiness, laughter and beautiful memories! ❤️</p>
+  <h1>Stay Special! ✨</h1>
+ `;
+}
+
+function createHeart(){
+ const heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML=["❤️","💕","💗","✨","💖"][Math.floor(Math.random()*5)];
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(15+Math.random()*20)+"px";
+ heart.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),10000);
+}
+setInterval(createHeart,500);
 </script>
-
 </body>
 </html>
