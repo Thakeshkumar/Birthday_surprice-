@@ -364,7 +364,14 @@ function nextQuestion(){
  }
 }
 
+function playMusic() {
+    if (!window.birthdayMusic) {
+        window.birthdayMusic = new Audio("Annakiliye x Vizhi Veekura.mp3");
+        window.birthdayMusic.loop = true;
+    }
 
+    window.birthdayMusic.play();
+}
 
 function birthdayWish(){
 
