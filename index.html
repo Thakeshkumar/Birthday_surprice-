@@ -38,6 +38,26 @@ button {
     transform: translateY(0);
   }
 }
+  
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 25px;
+  animation: floatUp 5s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+  
 </style>
 </head>
 
@@ -68,6 +88,25 @@ function showSurprise() {
 
   const surprise = document.getElementById('surprise');
   surprise.style.display = 'block';
+  
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💗';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+
+  }, 400);
+  createHearts();
+}
+  
 }
 </script>
 
