@@ -185,6 +185,46 @@ function createConfetti(){
 }
  
 
+function openGift(){
+
+ document.getElementById("game").innerHTML = `
+  <div class="cartoon">🎁💗</div>
+
+  <h1>Your Secret Gift! 🥹</h1>
+
+  <p>
+   Finally... here's something special for you! ❤️
+   <br>Made with lots of love and effort. ✨
+  </p>
+
+  <div style="font-size:75px;animation:bounce 1s infinite">
+   🎀🎁🎀
+  </div>
+
+  <button onclick="showVideo()">Unwrap Your Gift 💝</button>
+ `;
+}
+
+function showVideo(){
+
+ document.getElementById("game").innerHTML = `
+  <h1>Surprise!!! 🥹❤️</h1>
+
+  <p>A little memory just for you...</p>
+
+  <video
+   controls
+   autoplay
+   playsinline
+   style="width:100%;border-radius:20px;background:#000;">
+   <source src="./surprise.mp4" type="video/mp4">
+   Your browser does not support this video.
+  </video>
+
+  <p>Hope this makes you smile! 💗</p>
+ `;
+}
+ 
 function createHeart(){
  const heart=document.createElement("div");
  heart.className="heart";
