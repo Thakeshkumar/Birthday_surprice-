@@ -42,7 +42,11 @@ button {
 </head>
 
 <body>
-
+  
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+  
 <div class="welcome">
   <h1>A Little Magic Awaits ✨</h1>
   <p>Someone has prepared a special surprise for you...</p>
@@ -59,6 +63,7 @@ button {
 
 <script>
 function showSurprise() {
+  document.getElementById('bgMusic').play();
   document.querySelector('.welcome').style.display = 'none';
 
   const surprise = document.getElementById('surprise');
