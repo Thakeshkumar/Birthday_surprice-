@@ -1,135 +1,169 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday Surprise 🎂</title>
+<title>A Little Surprise ❤️</title>
 
 <style>
-body {
-  background: #fff0f5;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  padding: 50px 15px;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.welcome, #surprise {
+body {
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(145deg, #fff0f6, #ffc9df, #ffeaf3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #7b3154;
+}
+
+.screen {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+  position: relative;
+}
+
+.card {
+  width: 100%;
+  padding: 35px 22px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.72);
+  box-shadow: 0 15px 45px rgba(194,75,125,0.18);
+  border: 1px solid white;
   animation: appear 1s ease;
 }
 
-button {
-  background: #ff69b4;
-  color: white;
-  border: none;
-  padding: 14px 25px;
-  border-radius: 25px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(35px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-  
+
+.cartoon {
+  font-size: 100px;
+  display: inline-block;
+  animation: bounce 2s infinite ease-in-out;
+  filter: drop-shadow(0 8px 8px #e9a4c4);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-15px) rotate(4deg); }
+}
+
+h1 {
+  font-size: 30px;
+  margin: 18px 0 12px;
+  color: #d64c89;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+button {
+  border: none;
+  padding: 15px 32px;
+  border-radius: 50px;
+  background: linear-gradient(100deg, #f56da7, #d94d91);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  box-shadow: 0 8px 20px #e9a1c4;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.06); }
+}
+
 .heart {
-  position: fixed;
+  position: absolute;
   bottom: -30px;
-  font-size: 25px;
-  animation: floatUp 5s linear forwards;
+  font-size: 22px;
+  animation: float 7s linear infinite;
+  opacity: .7;
   pointer-events: none;
-  z-index: 9999;
 }
 
-@keyframes floatUp {
-  from {
-    transform: translateY(0);
-    opacity: 1;
-  }
+@keyframes float {
   to {
-    transform: translateY(-110vh);
+    transform: translateY(-110vh) rotate(360deg);
     opacity: 0;
   }
 }
-  
-.photo-box {
-  margin: 25px auto;
-  max-width: 300px;
-}
 
-.photo-box img {
-  width: 100%;
-  border-radius: 20px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-  animation: appear 1.5s ease;
+#message {
+  display: none;
+  font-size: 18px;
+  color: #d64c89;
+  margin-top: 20px;
+  font-weight: bold;
 }
-  
 </style>
 </head>
 
 <body>
-  
-<audio id="bgMusic" loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
-  
-<div class="welcome">
-  <h1>A Little Magic Awaits ✨</h1>
-  <p>Someone has prepared a special surprise for you...</p>
 
-  <button onclick="showSurprise()">
-    Open Your Surprise 🎁
-  </button>
-</div>
+<div class="screen">
+  <div class="card">
 
-<div id="surprise" style="display:none; padding:20px;">
-  <h1>Happy Birthday! 🎂🤍🧿</h1>
-  
-<div class="photo-box">
-  <img src="birthday.jpg" alt="Birthday Memories">
-</div>
-  
-  <p>Wishing you lots of happiness and beautiful memories!</p>
+    <div class="cartoon">🤵🏼🪄</div>
+
+    <h1>Hey You! 😜🤍</h1>
+
+    <p>
+      Oiii... wait wait! 😂<br>
+      Someone has prepared a little surprise for you.<br>
+      But first... I have something to ask! 👀
+    </p>
+
+    <button onclick="startSurprise()">
+      Let's Go! 💗
+    </button>
+
+    <div id="message">
+      Hehe! Get ready... 😈🎁
+    </div>
+
+  </div>
 </div>
 
 <script>
-
-
-function showSurprise() {
-  document.querySelector('.welcome').style.display = 'none';
-
-  const surprise = document.getElementById('surprise');
-  surprise.style.display = 'block';
-
-  document.getElementById('bgMusic').play().catch(() => {});
-
-  createHearts();
+function startSurprise() {
+  document.querySelector("button").style.display = "none";
+  document.getElementById("message").style.display = "block";
 }
 
-function createHearts() {
-  setInterval(() => {
-    const heart = document.createElement('div');
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💕","💗","✨","💖"][
+    Math.floor(Math.random() * 5)
+  ];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
 
-    heart.className = 'heart';
-    heart.innerHTML = '💗';
-    heart.style.left = Math.random() * 100 + 'vw';
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-      heart.remove();
-    }, 5000);
-
-  }, 400);
+  setTimeout(() => heart.remove(), 10000);
 }
-  
+
+setInterval(createHeart, 500);
 </script>
 
 </body>
