@@ -61,6 +61,13 @@ const questions = [
   reactions:["Time machine ready! 🚀","Naan unna paathute iruppen! 😂","Food lover detected! 🍕🤣"]
  },
  {
+ emoji:"👀",
+  question:"Third question! 😅",
+  text:"Do you love me or not 😳",
+  options:["Yes😊","yes🥹"],
+  reactions:["Correct answer! I know you loves me 😭🫶🏼"]
+ },
+ {
   emoji:"🥺",
   question:"Final question! ❤️",
   text:"Indha surprise yaarukku nu guess pannu! 👀",
@@ -105,7 +112,7 @@ function nextQuestion(){
   showQuestion();
  }else{
   document.getElementById("game").innerHTML = `
-   <div class="cartoon">🎉🎂</div>
+   <div class="cartoon">🎂</div>
    <h1>You passed! ❤️</h1>
    <p>Okay okay... no more questions! 😂<br>It's time for your special surprise!</p>
    <button onclick="birthdayWish()">Open Surprise 🎁</button>
@@ -115,7 +122,7 @@ function nextQuestion(){
 
 function birthdayWish(){
  document.getElementById("game").innerHTML = `
-  <div class="cartoon">🎂🤍🧿✨</div>
+  <div class="cartoon">🎂🤍🧿</div>
   <h1>Happy Birthday! papaa </h1>
   <p>Today is all about you! 🥳<br>May your day be filled with happiness, laughter and beautiful memories! ❤️</p>
   <h1>Stay Special! ✨</h1>
