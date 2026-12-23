@@ -84,11 +84,14 @@ button {
 
 <script>
 
+
 function showSurprise() {
   document.querySelector('.welcome').style.display = 'none';
 
   const surprise = document.getElementById('surprise');
   surprise.style.display = 'block';
+
+  document.getElementById('bgMusic').play().catch(() => {});
 
   createHearts();
 }
@@ -110,9 +113,6 @@ function createHearts() {
   }, 400);
 }
   
-}
-  
-}
 </script>
 
 </body>
