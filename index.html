@@ -279,6 +279,7 @@ let current = 0;
 
 
 function startGame(){
+ playMusic();
 
  document.getElementById("game").innerHTML = `
   <div class="cartoon">🤵🏼</div>
@@ -366,11 +367,14 @@ function nextQuestion(){
 
 function playMusic() {
     if (!window.birthdayMusic) {
-        window.birthdayMusic = new Audio("Annakiliye x Vizhi Veekura.mp3");
+        window.birthdayMusic = new Audio("./Annakiliye x Vizhi Veekura.mp3");
         window.birthdayMusic.loop = true;
+        window.birthdayMusic.volume = 0.7;
     }
 
-    window.birthdayMusic.play();
+    window.birthdayMusic.play().catch(error => {
+        console.log("Music playback failed:", error);
+    });
 }
 
 function birthdayWish(){
