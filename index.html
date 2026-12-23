@@ -45,15 +45,16 @@ button {
   font-size: 25px;
   animation: floatUp 5s linear forwards;
   pointer-events: none;
+  z-index: 9999;
 }
 
 @keyframes floatUp {
-  0% {
-    transform: translateY(0) rotate(0deg);
+  from {
+    transform: translateY(0);
     opacity: 1;
   }
-  100% {
-    transform: translateY(-110vh) rotate(360deg);
+  to {
+    transform: translateY(-110vh);
     opacity: 0;
   }
 }
@@ -82,19 +83,22 @@ button {
 </div>
 
 <script>
+
 function showSurprise() {
-  document.getElementById('bgMusic').play();
   document.querySelector('.welcome').style.display = 'none';
 
   const surprise = document.getElementById('surprise');
   surprise.style.display = 'block';
-  
+
+  createHearts();
+}
+
 function createHearts() {
   setInterval(() => {
     const heart = document.createElement('div');
+
     heart.className = 'heart';
     heart.innerHTML = '💗';
-
     heart.style.left = Math.random() * 100 + 'vw';
 
     document.body.appendChild(heart);
@@ -104,7 +108,8 @@ function createHearts() {
     }, 5000);
 
   }, 400);
-  createHearts();
+}
+  
 }
   
 }
